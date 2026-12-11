@@ -7,7 +7,7 @@
 
 ## About this repository
 
-This repository accompanies a manuscript intended for the *Journal of Energy Storage*. It preserves the existing analysis source scripts, selected derived data, fold-wise experiments, summary and statistical outputs, and **all ten final manuscript figures** (Figs. 1–8 and A.1–A.2). The study uses 47 held-out cells and examines RefAhFraction and FixedTime measurement representations, equal-budget observation schedules, joint resource selection, and adaptive PRT measurements.
+This repository accompanies a research manuscript on two-scale diagnostic-resource allocation for long-horizon lithium-ion battery SOH trajectory prediction. It preserves the existing analysis source scripts, selected derived data, fold-wise experiments, summary and statistical outputs, and **all ten final manuscript figures** (Figs. 1–8 and A.1–A.2). The study uses 47 held-out cells and examines RefAhFraction and FixedTime measurement representations, equal-budget observation schedules, joint resource selection, and adaptive PRT measurements.
 
 **Scope of reproducibility:** The archived CSV results can be inspected and cross-checked; 25 source scripts compile successfully and are provided for inspection and research reuse. **The repository has not been independently rerun end-to-end from raw RWTH waveforms.** Original V4 preprocessing caches, exact dependency versions, and complete per-prediction-point arrays are not all available. In particular, keeping finished figure PNGs does not establish that each figure can be regenerated directly from the retained CSVs. See [`docs/reproduction_status.md`](docs/reproduction_status.md).
 
