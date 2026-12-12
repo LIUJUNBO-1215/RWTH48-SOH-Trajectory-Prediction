@@ -1,21 +1,22 @@
-# Reproducibility and data-scope notes
+# Reproduction notes
 
-## Verified for this archived release
-- Eight appendix-linked tables have 73, 60, 5, 10, 8, 25, 47, and 3 data rows, respectively.
-- The source-only ranking export contains 141 groups with 73 HIs each (10,293 rows); the two highest-ranked feature codes are stable across those groups.
-- All 25 source files (18 primary programs and seven historical helper modules) compile as Python source.
-- The package contains 8 main and 2 Appendix final manuscript images.
-- Existing published-table snapshots were compared with retained output exports in an earlier audit. This does **not** imply model reruns.
+## Archived materials and validation
 
-## Not fully included or independently rerun
-- Complete source-to-results recreation from RWTH raw waveform measurements.
-- Original V4 preprocessing caches and all per-battery reference-capacity provenance fields.
-- Complete true/predicted SOH arrays with validity masks for each prediction point.
-- The exact dependency environment with pinned versions and a tested portable invocation.
-- All original figure-generation inputs and a verified one-command figure rebuild.
+- Eight machine-readable summary tables (73, 60, 5, 10, 8, 25, 47 and 3 rows).
+- Source-only HI rankings: 141 groups of 73 indicators (10,293 records), with consistent Top2 feature codes.
+- Twenty-five Python source files (18 main programs and seven helper modules); syntax and compilation checks passed.
+- Eight main-text figures and two supplementary figures.
+- Archived table snapshots were previously compared against retained result exports.
+- Twenty-four command-line entry points displayed help; module 08 passed its synthetic feature-engineering self-test; dynamic preprocessing imports in modules 02 and 03 were checked.
 
-The scripts in `src/` are historical research programs, not a complete portable executable workflow. Known default machine-specific paths were redirected to a repository-relative workspace; internal numbered script references were updated and seven historical helper scripts were recovered. Historical intermediate inputs and script-specific configurations remain required; configuration JSON machine paths have been redacted. Do not describe the repository as independently end-to-end reproduced or claim that the final figure images are recomputed by the included integrity check.
+Run `python tests/check_archive_integrity.py` from the repository root to check the retained archive.
 
-## Archive path and helper update
+## Inputs and environment
 
-Seven historical helper modules were recovered for inspection. All 24 command-line entry points successfully displayed help from outside the repository; the common FixedTime module (08) passed its synthetic feature-engineering self-test. The dynamic preprocessing imports in scripts 02 and 03 also passed. No training or raw-data pipeline rerun was performed. Required historical inputs such as V4.5A/V4.5B tables, strict-segment tables and fold caches are not established as recoverable by this archive. Requirements are unpinned and have not been tested.
+The original raw RWTH data are obtained separately from https://doi.org/10.18154/RWTH-2021-04545. The historical research scripts require stage-specific intermediate inputs, including V4 preprocessing caches, V4.5A/V4.5B/V4.6A tables, strict-segment and operational-EOL bundles, and fold caches. The archive does not include all of these inputs or their generating scripts, all per-battery reference-capacity provenance fields, full pointwise true/predicted SOH arrays and validity masks, or all original figure-generation inputs.
+
+Default local paths have been redirected to the repository-relative workspace, internal script references updated, and seven helper modules included. The configuration files retain scientific settings and may require script-specific configuration. The Windows Miniconda research environment was inspected on 12 December 2026. Python, GPU libraries and selected installed package versions are documented in `README.md` and `requirements.txt`. The existing environment passed `python -m pip check` as reported by the author. The Conda revision history does not record all pip package changes; the package list is a recorded environment snapshot rather than a verified historical lockfile. A fresh installation from the selected requirements has not been tested.
+
+## Validation scope
+
+The retained results and file consistency have been checked. An end-to-end rerun from raw waveforms, model retraining and exact regeneration of all figures have not been verified for this archive.
